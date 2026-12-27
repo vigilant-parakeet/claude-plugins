@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pr-title:
+    uses: vigilant-parakeet/.github/.github/workflows/pr-title.yml@v1
+    permissions:
+      pull-requests: read
+
+  marketplace:
+    name: Marketplace
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - run: jq -e '.plugins | length > 0 and all(.name and .source and .description)' .claude-plugin/marketplace.json
+
+  required:
+    name: Required checks
+    if: ${{ always() }}
+    needs: [pr-title, marketplace]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+    - run: jq -e 'all(.result == "success")' <<< "$NEEDS"
+      env:
+        NEEDS: ${{ toJSON(needs) }}

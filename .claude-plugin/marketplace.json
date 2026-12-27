@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "description": "Claude Code plugins for projects built on the organization's packages"
+  },
+  "name": "vigilant-parakeet",
+  "owner": {
+    "name": "vigilant-parakeet"
+  },
+  "plugins": [
+    {
+      "description": "Points Claude to the ts-seedwork guides and example shipped in node_modules when it adds commands, queries, events, tasks or repositories",
+      "name": "ts-seedwork",
+      "source": {
+        "path": "claude-plugin",
+        "source": "git-subdir",
+        "url": "aseguragonzalez/ts-seedwork"
+      }
+    },
+    {
+      "description": "Points Claude to the design system's guides and examples shipped in node_modules when it builds React UI with it",
+      "name": "ui",
+      "source": {
+        "path": "claude-plugin",
+        "source": "git-subdir",
+        "url": "aseguragonzalez/ui"
+      }
+    }
+  ]
+}
